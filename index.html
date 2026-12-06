@@ -6,12 +6,12 @@
   <meta name="google-site-verification" content="nJNnHr3CK2baI_WVWHmbxkslSJJAcb1Wtfv_QD7_W_A" />
   <title>Sia Stevens | Author of What Happened to Us and A Million Green Flags</title>
   <link rel="canonical" href="https://siastevens.com/">
-  <meta name="description" content="Sia Stevens is a Seattle author and relationship educator. Two books, one framework: What Happened to Us, a fable of modern love, and A Million Green Flags, how to build lasting relationships in the digital age.">
+  <meta name="description" content="Sia Stevens is a Seattle author and relationship educator. One framework for modern love (attraction, reciprocation, co-creation) behind her books What Happened to Us and A Million Green Flags, her relationship games, date night kits and course.">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sia Stevens — Author of What Happened to Us and A Million Green Flags">
-  <meta property="og:description" content="Modern love, finally explained. A fable to feel it. A framework to build it.">
+  <meta property="og:description" content="Modern love, finally explained. An engineer&rsquo;s precision, a storyteller&rsquo;s heart.">
   <meta property="og:image" content="https://siastevens.com/images/og-sia-stevens.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sia Stevens — Author of What Happened to Us and A Million Green Flags">
-  <meta name="twitter:description" content="Modern love, finally explained. A fable to feel it. A framework to build it.">
+  <meta name="twitter:description" content="Modern love, finally explained. An engineer&rsquo;s precision, a storyteller&rsquo;s heart.">
   <meta name="twitter:image" content="https://siastevens.com/images/og-sia-stevens.jpg">
   <meta name="twitter:site" content="@sia_author">
 
@@ -89,7 +89,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Josefin+Sans:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Limelight&family=Bungee&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Josefin+Sans:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Limelight&family=Bungee&family=Caveat+Brush&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -471,7 +471,83 @@
     .cu-btns { text-align: center; margin-top: 34px; }
     @media (max-width: 960px) { .cu-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 480px) { .cu-grid { gap: 12px; } .cu-body { padding: 14px; } .cu-body h4 { font-size: 17px; } }
-  </style>
+      /* Date Night Box: the shop sign (desktop) and gift icon (phones) */
+    .gift { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #7A0E1F, #3D0610); box-shadow: inset 0 0 0 1px rgba(246,196,83,.45), 0 0 8px rgba(246,196,83,.35); }
+    .gift-svg { width: 80%; height: 80%; overflow: visible; }
+    .gift-bow { transform-origin: 32px 22px; animation: bowWiggle 3.2s ease-in-out infinite; }
+    @keyframes bowWiggle { 0%, 70%, 100% { transform: rotate(0) scale(1); } 76% { transform: rotate(-9deg) scale(1.08); } 82% { transform: rotate(8deg) scale(1.08); } 88% { transform: rotate(-4deg); } }
+    @media (prefers-reduced-motion: reduce) { .gift-bow { animation: none; } }
+    .nav-shop { position: relative; display: flex; align-items: center; gap: 10px; margin-right: 6px; padding: 9px 16px 9px 10px; border: 2px solid #F6C453; border-radius: 12px; background: radial-gradient(120% 140% at 50% 0%, #A3122A, #4A0712 75%); color: #FFF4E0; text-decoration: none; box-shadow: 0 0 0 1px rgba(246,196,83,.25), 0 6px 18px rgba(122,14,31,.35); transition: transform .2s ease, box-shadow .2s ease; }
+    .nav-shop:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(246,196,83,.5), 0 10px 24px rgba(122,14,31,.45), 0 0 22px rgba(246,196,83,.35); }
+    .nav-shop .gift { width: 32px; height: 32px; }
+    .shop-words { display: flex; flex-direction: column; line-height: 1.05; }
+    .shop-words small { font-family: var(--heading); font-size: 8px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #FFD27A; }
+    .shop-words b { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700; font-size: 17px; letter-spacing: .01em; color: #FFF4E0; white-space: nowrap; margin-top: 3px; }
+    .nav-icons a.nav-gift { display: none; background: transparent; padding: 0; }
+    .nav-gift .gift { width: 26px; height: 26px; }
+    @media (max-width: 960px) { .nav-shop { display: none; } .nav-icons a.nav-gift { display: flex; } }
+    /* top bar v2: Arcade as a glowing link, Date Night Box as the main sign, Love Shop look */
+    @media (min-width: 961px) { .nav-ball { display: flex; margin-right: 10px; } }
+    .nav-ball .joy { width: 30px; height: 30px; }
+    .nav-ball-txt { font-family: "Bungee", var(--heading); font-size: 12px; font-weight: 400; letter-spacing: .04em; text-transform: none; color: #FF3D8B; text-shadow: 0 0 8px rgba(255,61,139,.45); white-space: nowrap; }
+    .nav-ball:hover .nav-ball-txt { text-shadow: 0 0 12px rgba(255,61,139,.75); }
+    @media (max-width: 1200px) and (min-width: 961px) { .nav-links { gap: 18px; } .nav-ball-txt { display: none; } .nav-ball { margin-right: 4px; } }
+    .gift-svg, .nav-icons a .gift-svg { width: 94%; height: 94%; }
+    .nav-shop { border: 2px solid transparent; border-radius: 12px; padding: 10px 16px 10px 10px; background: linear-gradient(#2a2b33, #2a2b33) padding-box, linear-gradient(120deg, #ef5a2e, #e2304e 50%, #b51d5a) border-box; box-shadow: 0 6px 18px rgba(181,29,90,.3); overflow: hidden; }
+    .nav-shop:hover { box-shadow: 0 10px 24px rgba(226,48,78,.4), 0 0 20px rgba(255,210,122,.3); }
+    .shop-words small { font-family: "Kalam", cursive; font-size: 12px; font-weight: 700; letter-spacing: .01em; text-transform: none; color: #fbc39a; }
+    .shop-words b { font-family: "Caveat Brush", "Kalam", cursive; font-style: normal; font-weight: 400; font-size: 23px; color: #fff4ea; margin-top: 0; }
+    .gift { background: radial-gradient(circle at 50% 35%, #3a3b45, #1f2027); box-shadow: inset 0 0 0 1px rgba(251,195,154,.5), 0 0 8px rgba(255,210,122,.35); }
+    /* fairy lights: warm bulbs along the top and bottom edge that chase gently */
+    .lights, .lights::before, .lights::after { pointer-events: none; }
+    .lights::before, .lights::after { content: ""; position: absolute; left: 10px; right: 10px; height: 5px; background: radial-gradient(circle, #FFE1A6 0 1.5px, rgba(255,190,90,.55) 2.2px, transparent 3px) 0 0 / 12px 5px repeat-x; filter: drop-shadow(0 0 3px rgba(255,200,110,.95)); animation: fairy 1.8s steps(2) infinite, twinkle 3.6s ease-in-out infinite; }
+    .lights::before { top: 1px; } .lights::after { bottom: 1px; animation-delay: -.9s, -1.8s; }
+    @keyframes fairy { to { background-position: 12px 0; } }
+    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { .lights::before, .lights::after { animation: none; } }
+    /* phones: the two icons are always up top; the strip under the bar takes turns explaining them */
+    .promo { display: none; }
+    @media (max-width: 960px) {
+      .nav-ball { display: flex; }
+      .nav-right { gap: 10px; }
+      .nav-icons a.nav-gift .gift, .nav-gift .gift { width: 30px; height: 30px; }
+      .promo { display: grid; margin-top: 62px; }
+      .promo .fc-strip { grid-area: 1 / 1; margin-top: 0; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s; }
+      .promo .fc-strip.on { opacity: 1; visibility: visible; transition: opacity .5s ease; }
+      .p-shop { position: relative; background: #2a2b33; border-bottom: 2px solid #e2304e; overflow: hidden; }
+      .p-shop .gift { width: 32px; height: 32px; }
+      .p-shop .fc-txt strong { font-family: "Caveat Brush", "Kalam", cursive; font-weight: 400; font-size: 22px; letter-spacing: .01em; text-transform: none; color: #fff4ea; text-shadow: none; line-height: 1; }
+      .p-shop .fc-txt em { font-family: "Kalam", cursive; font-size: 13px; color: #fbc39a; }
+      .p-shop .fc-go { color: #fbc39a; }
+      .p-shop .lights::before, .p-shop .lights::after { left: 0; right: 0; }
+      body:not(.strip-gone).show-arcade .nav-ball .joy { animation: iconGlowA 1.6s ease-in-out infinite; }
+      body:not(.strip-gone).show-shop .nav-gift .gift { animation: iconGlowS 1.6s ease-in-out infinite; }
+    }
+    @keyframes iconGlowA { 0%, 100% { box-shadow: 0 0 0 2px rgba(255,61,139,.25), 0 0 10px 2px rgba(255,61,139,.5); } 50% { box-shadow: 0 0 0 3px rgba(255,61,139,.35), 0 0 16px 4px rgba(255,61,139,.7); transform: scale(1.1); } }
+    @keyframes iconGlowS { 0%, 100% { box-shadow: 0 0 0 2px rgba(255,190,90,.3), 0 0 10px 2px rgba(255,190,90,.55); } 50% { box-shadow: 0 0 0 3px rgba(226,48,78,.3), 0 0 16px 4px rgba(255,190,90,.75); transform: scale(1.1); } }
+    @media (prefers-reduced-motion: reduce) { .promo .fc-strip { transition: none; } }
+    /* v3: Arcade and Date Night Box live in the menu with their icons; phones show the two icons with labels */
+    .nav-ball, .nav-icons a.nav-gift { display: none !important; }
+    .nl-ic { display: inline-flex; align-items: center; gap: 7px; }
+    .nl-ic .joy, .nl-ic .gift { width: 21px; height: 21px; }
+    .nav-links a.nl-arcade { position: relative; top: 2px; }
+    .nl-arcade span:last-child { position: relative; top: 1px; }
+    .nav-links a.nl-shop { padding: 5px 14px 5px 5px; border-radius: 999px; background: #9E1B32; color: #fff; box-shadow: none; transition: background .2s; }
+    .nav-links a.nl-shop:hover { color: #fff; background: #861529; }
+    .nl-shop .gift { box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+    .nl-shop span:last-child { font-weight: 500; }
+    @media (max-width: 1150px) and (min-width: 961px) { .nav-links { gap: 14px; } .nav-links a { font-size: 12.5px; } }
+    @media (max-width: 960px) {
+      .nav-ball, .nav-icons a.nav-gift { display: flex !important; flex-direction: column; align-items: center; gap: 2px; width: auto; height: auto; border-radius: 0; background: transparent; margin: 0; }
+      .nav-ball .joy, .nav-icons a.nav-gift .gift { width: 30px; height: 30px; }
+      .nav-ball-txt, .nav-ic-txt { display: block !important; font-family: var(--heading); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--charcoal); text-shadow: none; line-height: 1; }
+      .nav-right { gap: 14px; }
+      .nav-icons { gap: 14px; }
+      .nav-links.open .nl-ic { justify-content: center; }
+      .nav-links.open a.nl-shop { align-self: center; }
+      .hero { margin-top: 62px; }
+    }
+</style>
 <script src="/arcade/old-safari.js"></script>
 </head>
 <body>
@@ -483,27 +559,20 @@
     <li><a href="#books">Books</a></li>
     <li><a href="#beyond">Course &amp; Tools</a></li>
     <li><a href="/journal/">Journal</a></li>
+    <li><a class="nl-ic nl-arcade" href="/arcade/"><span class="joy"><svg class="joy-svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="55" rx="23" ry="6" fill="#140C26"/><rect x="12" y="43" width="40" height="12" rx="6" fill="#3A2380" stroke="#33F0FF" stroke-width="2"/><circle cx="20" cy="49" r="2.6" fill="#FFE14D"/><circle cx="44" cy="49" r="2.6" fill="#33F0FF"/><g class="joy-stick"><path d="M32 44V26" stroke="#E6E1FA" stroke-width="4.5" stroke-linecap="round"/><path d="M32 30C20 22 17.5 12.5 24.5 9.2c3.6-1.7 6 .3 7.5 2.8 1.5-2.5 3.9-4.5 7.5-2.8C46.5 12.5 44 22 32 30z" fill="#FF3D8B" stroke="#FFD1E3" stroke-width="1.5"/><ellipse cx="26.5" cy="13.5" rx="2.6" ry="1.8" fill="#fff" opacity=".85"/></g></svg></span><span>Love Arcade</span></a></li>
+    <li><a class="nl-ic nl-shop" href="/shop"><span class="gift"><svg class="gift-svg" viewBox="5 7 54 52" aria-hidden="true"><rect x="10" y="30" width="44" height="26" rx="3" fill="#C8102E" stroke="#F6C453" stroke-width="2"/><rect x="7" y="22" width="50" height="10" rx="2.5" fill="#E2283F" stroke="#F6C453" stroke-width="2"/><rect x="29" y="22" width="6" height="34" fill="#F6C453"/><g class="gift-bow"><path d="M32 22c-5-9-15-11-15-4 0 4 7 5 15 4z" fill="#FFD27A" stroke="#B8860B" stroke-width="1.2"/><path d="M32 22c5-9 15-11 15-4 0 4-7 5-15 4z" fill="#FFD27A" stroke="#B8860B" stroke-width="1.2"/><circle cx="32" cy="21.5" r="3" fill="#F6C453" stroke="#B8860B" stroke-width="1"/></g></svg></span><span>Date Night Box</span></a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="/shop">Shop</a></li>
   </ul>
   <div class="nav-right">
     <a href="/arcade/" class="nav-ball" aria-label="The Love Arcade: quick games, real insight"><span class="joy"><svg class="joy-svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="55" rx="23" ry="6" fill="#140C26"/><rect x="12" y="43" width="40" height="12" rx="6" fill="#3A2380" stroke="#33F0FF" stroke-width="2"/><circle cx="20" cy="49" r="2.6" fill="#FFE14D"/><circle cx="44" cy="49" r="2.6" fill="#33F0FF"/><g class="joy-stick"><path d="M32 44V26" stroke="#E6E1FA" stroke-width="4.5" stroke-linecap="round"/><path d="M32 30C20 22 17.5 12.5 24.5 9.2c3.6-1.7 6 .3 7.5 2.8 1.5-2.5 3.9-4.5 7.5-2.8C46.5 12.5 44 22 32 30z" fill="#FF3D8B" stroke="#FFD1E3" stroke-width="1.5"/><ellipse cx="26.5" cy="13.5" rx="2.6" ry="1.8" fill="#fff" opacity=".85"/></g></svg></span><span class="nav-ball-txt">Arcade</span></a>
-    <a href="/arcade/" class="nav-fc" aria-label="The Love Arcade: quick games, real insight"><span class="joy"><svg class="joy-svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="55" rx="23" ry="6" fill="#140C26"/><rect x="12" y="43" width="40" height="12" rx="6" fill="#3A2380" stroke="#33F0FF" stroke-width="2"/><circle cx="20" cy="49" r="2.6" fill="#FFE14D"/><circle cx="44" cy="49" r="2.6" fill="#33F0FF"/><g class="joy-stick"><path d="M32 44V26" stroke="#E6E1FA" stroke-width="4.5" stroke-linecap="round"/><path d="M32 30C20 22 17.5 12.5 24.5 9.2c3.6-1.7 6 .3 7.5 2.8 1.5-2.5 3.9-4.5 7.5-2.8C46.5 12.5 44 22 32 30z" fill="#FF3D8B" stroke="#FFD1E3" stroke-width="1.5"/><ellipse cx="26.5" cy="13.5" rx="2.6" ry="1.8" fill="#fff" opacity=".85"/></g></svg></span><span class="fc-words"><small>Quick games. Real insight.</small><b>The Love Arcade</b></span></a>
     <div class="nav-icons">
-      <a href="https://x.com/sia_author" target="_blank" rel="noopener" class="s-x" aria-label="Sia Stevens on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a>
-      <a href="https://www.facebook.com/profile.php?id=61594846093837" target="_blank" rel="noopener" class="s-fb" aria-label="Sia Stevens on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M15.1 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.6H8.2v3.6h3.1V24z"/></svg></a>
-      <a href="https://www.instagram.com/sia.relationships/" target="_blank" rel="noopener" class="s-ig" aria-label="Sia Stevens on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16.6" cy="7.4" r="1.15" fill="#fff"/></svg></a>
+      <a href="/shop" class="nav-gift" aria-label="Shop the Date Night Box"><span class="gift"><svg class="gift-svg" viewBox="5 7 54 52" aria-hidden="true"><rect x="10" y="30" width="44" height="26" rx="3" fill="#C8102E" stroke="#F6C453" stroke-width="2"/><rect x="7" y="22" width="50" height="10" rx="2.5" fill="#E2283F" stroke="#F6C453" stroke-width="2"/><rect x="29" y="22" width="6" height="34" fill="#F6C453"/><g class="gift-bow"><path d="M32 22c-5-9-15-11-15-4 0 4 7 5 15 4z" fill="#FFD27A" stroke="#B8860B" stroke-width="1.2"/><path d="M32 22c5-9 15-11 15-4 0 4-7 5-15 4z" fill="#FFD27A" stroke="#B8860B" stroke-width="1.2"/><circle cx="32" cy="21.5" r="3" fill="#F6C453" stroke="#B8860B" stroke-width="1"/></g></svg></span><span class="nav-ic-txt">Shop</span></a>
     </div>
   </div>
   <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
 </nav>
 
 <!-- LOVE ARCADE STRIP (phones) -->
-<a class="fc-strip" id="fcStrip" href="/arcade/">
-  <span class="joy"><svg class="joy-svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="55" rx="23" ry="6" fill="#140C26"/><rect x="12" y="43" width="40" height="12" rx="6" fill="#3A2380" stroke="#33F0FF" stroke-width="2"/><circle cx="20" cy="49" r="2.6" fill="#FFE14D"/><circle cx="44" cy="49" r="2.6" fill="#33F0FF"/><g class="joy-stick"><path d="M32 44V26" stroke="#E6E1FA" stroke-width="4.5" stroke-linecap="round"/><path d="M32 30C20 22 17.5 12.5 24.5 9.2c3.6-1.7 6 .3 7.5 2.8 1.5-2.5 3.9-4.5 7.5-2.8C46.5 12.5 44 22 32 30z" fill="#FF3D8B" stroke="#FFD1E3" stroke-width="1.5"/><ellipse cx="26.5" cy="13.5" rx="2.6" ry="1.8" fill="#fff" opacity=".85"/></g></svg></span>
-  <span class="fc-txt"><strong>The Love Arcade</strong><em>Based on the book&rsquo;s framework</em></span>
-  <span class="fc-go" aria-hidden="true">&#8250;</span>
-</a>
 
 <!-- FLOATING CTA -->
 <div class="floating-cta" id="floatingCta">
@@ -525,7 +594,6 @@
       <p class="hero-kicker">Stories &middot; Science &middot; Stronger Relationships</p>
       <h1 class="hero-name">Sia Stevens</h1>
       <p class="hero-line">Modern love, finally explained.</p>
-      <p class="hero-sub">A fable to feel it.<br>A framework to build it.</p>
       <div class="hero-btns">
         <div class="buy" id="buyMenu">
           <button type="button" class="btn navy solid buy-btn" id="buyBtn" aria-haspopup="true" aria-expanded="false" aria-controls="buyPanel">Buy the Books <span class="caret" aria-hidden="true"></span></button>
@@ -546,7 +614,7 @@
 </section>
 
 <div class="cred-strip">
-  Two Books <span>&middot;</span> One Framework <span>&middot;</span> Attraction &rarr; Reciprocation &rarr; Co-creation <span>&middot;</span> Vessel &amp; Ink Press
+  One Framework <span>&middot;</span> Attraction &rarr; Reciprocation &rarr; Co-creation
 </div>
 
 <!-- BOOKS -->
@@ -554,7 +622,7 @@
   <div class="wrap">
     <div class="center reveal">
       <p class="label">The Books</p>
-      <h2 class="h2">Start with the story, or start with the framework.</h2>
+      <h2 class="h2">An engineer&rsquo;s precision. A storyteller&rsquo;s heart.</h2>
     </div>
     <div class="books-grid">
 
@@ -712,7 +780,7 @@
       <a class="tool t-arcade" href="/arcade/">
         <p class="tk">The Games</p>
         <h4><span class="joy"><svg class="joy-svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="55" rx="23" ry="6" fill="#140C26"/><rect x="12" y="43" width="40" height="12" rx="6" fill="#3A2380" stroke="#33F0FF" stroke-width="2"/><circle cx="20" cy="49" r="2.6" fill="#FFE14D"/><circle cx="44" cy="49" r="2.6" fill="#33F0FF"/><g class="joy-stick"><path d="M32 44V26" stroke="#E6E1FA" stroke-width="4.5" stroke-linecap="round"/><path d="M32 30C20 22 17.5 12.5 24.5 9.2c3.6-1.7 6 .3 7.5 2.8 1.5-2.5 3.9-4.5 7.5-2.8C46.5 12.5 44 22 32 30z" fill="#FF3D8B" stroke="#FFD1E3" stroke-width="1.5"/><ellipse cx="26.5" cy="13.5" rx="2.6" ry="1.8" fill="#fff" opacity=".85"/></g></svg></span>The Love Arcade</h4>
-        <p>Games for modern love, built on the book&rsquo;s framework. Quick games, real insight. Find out where you stand.</p>
+        <p>Games for modern love, built on one framework. Quick games, real insight. Find out where you stand.</p>
         <span class="go">Step inside</span>
       </a>
     </div>
@@ -757,7 +825,7 @@
       <p class="label">Every Tuesday</p>
       <h2 class="h2">The Relationship-Care Routine</h2>
       <p class="rt-text">Everyone has a skin-care routine. This is the other one. The weekly version of the ideas in both books, one small practice at a time. It arrives every Tuesday. The day deserved a better ending.</p>
-      <form class="nl" action="https://formsubmit.co/amilliongreenflags@gmail.com" method="POST">
+      <form class="nl" action="https://formsubmit.co/sia.stevens99@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="New signup: The Relationship-Care Routine">
         <input type="hidden" name="_next" value="https://siastevens.com/thanks/">
         <input type="hidden" name="_template" value="table">
@@ -789,14 +857,14 @@
         <p class="label">Contact</p>
         <h2 class="h2">Media, events, and everything else.</h2>
         <div class="ct-items">
-          <div class="ct-item"><p class="label">Email</p><a href="mailto:amilliongreenflags@gmail.com">amilliongreenflags@gmail.com</a></div>
+          <div class="ct-item"><p class="label">Email</p><a href="mailto:sia.stevens99@gmail.com">sia.stevens99@gmail.com</a></div>
           <div class="ct-item"><p class="label">Location</p><p>Seattle, WA</p></div>
         </div>
         <div class="ct-about">
           <h3 class="au-name">Sia Stevens</h3>
           <div class="au-bio">
           <p>Sia Stevens is a writer and relationship educator. Before either of those, she was a software engineer &mdash; a decade building systems at scale &mdash; and then an MBA, studying how incentives shape what people do. Somewhere along the way, the question changed: from how systems fail to why the most important system of all &mdash; the way we love &mdash; quietly fails the people running it.</p>
-          <p>A breakup she couldn&rsquo;t explain sent her looking for the root cause of love itself. The year-long search became <em>What Happened to Us</em>, a novel; the framework it arrives at &mdash; attraction, reciprocation, co-creation &mdash; became <em>A Million Green Flags</em>, and the course Modern Relationships 101. She publishes under her own imprint, Vessel &amp; Ink Press, and founded Alt Therapy.</p>
+          <p>A breakup she couldn&rsquo;t explain sent her looking for the root cause of love itself. The year-long search became <em>What Happened to Us</em>, a novel; the framework it arrives at &mdash; attraction, reciprocation, co-creation &mdash; became <em>A Million Green Flags</em>, and the course Modern Relationships 101. She also founded Alt Therapy.</p>
           <p>She lives in Seattle, in sight of Mount Rainier.</p>
         </div>
         </div>
@@ -812,7 +880,7 @@
 </section>
 
 <footer class="footer">
-  <div class="footer-copy"><img src="/images/logo-white.png" width="640" height="195" alt="Sia Stevens: Modern love, finally explained." class="footer-logo" loading="lazy">&copy; 2026 Sia Stevens &middot; Vessel &amp; Ink Press</div>
+  <div class="footer-copy"><img src="/images/logo-white.png" width="640" height="195" alt="Sia Stevens: Modern love, finally explained." class="footer-logo" loading="lazy">&copy; 2026 Sia Stevens</div>
   <nav class="footer-links" aria-label="Footer"><a href="/whtu/">What Happened to Us</a><a href="/amgf/">A Million Green Flags</a><a href="/journal/">Journal</a><a href="/reviews/">Reviews</a><a href="/bookclub/">Book Clubs</a><a href="/arcade/">The Love Arcade</a><a href="/shop">Shop</a></nav>
 </footer>
 
