@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/arcade/favicon-arcade.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/arcade/favicon-arcade-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/arcade/favicon-arcade-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/arcade/favicon-arcade-192.png">
+<link rel="apple-touch-icon" href="/arcade/favicon-arcade-180.png">
 <title>Face-Off | The Love Arcade</title>
 <meta name="theme-color" content="#160A2E">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:opsz,wght@9..40,500;9..40,700&display=swap">
 <link rel="stylesheet" href="arcade.css">
 <style>
@@ -124,7 +128,7 @@ const $ = id => document.getElementById(id);
 let i = 0, picks = [], locked = false;
 function show(id){ ["s-intro","s-q","s-end"].forEach(s => $(s).hidden = s !== id); scrollTo(0,0); }
 function start(){ i = 0; picks = []; show("s-q");
-  Arcade.track({screen: "s-q", total: DUELS.length, color: "#FFE500", min: 6, skipAfter: "foxa", moreIn: "fox", onSkip: skip, onResult: end, onKeep: keep}); ask(); }
+  Arcade.track({screen: "s-q", total: DUELS.length, color: "#FFE500", min: 6, skipAfter: "foxa", moreIn: "fox", onSkip: skip, onResult: end, onKeep: keep, left: () => i < DUELS.length}); ask(); }
 function skip(){ if (locked) return; locked = true; i++; if (i < DUELS.length) ask(); else end(); }
 function keep(){ show("s-q"); if (!locked) ask(); }
 function ask(){

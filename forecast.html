@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/arcade/favicon-arcade.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/arcade/favicon-arcade-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/arcade/favicon-arcade-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/arcade/favicon-arcade-192.png">
+<link rel="apple-touch-icon" href="/arcade/favicon-arcade-180.png">
 <meta name="description" content="A crystal ball that reads your answers, not the stars. A dozen quick questions, then your chances out of 10, what's in the way, and what to do about it. From Sia Stevens, author of A Million Green Flags.">
 <meta property="og:title" content="Green Flag Forecast">
 <meta property="og:description" content="Ask the ball. A dozen quick questions, then your chances out of 10 and what's in the way.">
@@ -11,10 +16,6 @@
 <meta name="theme-color" content="#140C26">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Green Flag Forecast | Sia Stevens</title>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Cinzel:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap">
 <style>
 /* Layout: a fortune-teller's booth in one centred column. A striped awning on top, the crystal ball
@@ -794,9 +795,8 @@ const STAR = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0 L10 6 L1
 SITE_QR = qrSvg(qrMatrix(SITE), "QR code for siastevens.com");
 
 /* ---------- Engine ---------- */
-/* On the event iPad (the Arcade's Event mode), readings start in Quick mode; the switch can still turn it off. */
-const EVENT_QUICK = (() => { try { return localStorage.getItem("loveArcade.event") === "1"; } catch (e) { return false; } })();
-const state = {screen: "intro", answers: [], quick: EVENT_QUICK};
+/* Readings always start as the full reading, Event mode included; the switch can turn Quick on. */
+const state = {screen: "intro", answers: [], quick: false};
 let lock = false, timers = [], booted = false, lastScreen = "";
 const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 

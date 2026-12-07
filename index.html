@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <meta name="google-site-verification" content="nJNnHr3CK2baI_WVWHmbxkslSJJAcb1Wtfv_QD7_W_A" />
   <title>Sia Stevens | Author of What Happened to Us and A Million Green Flags</title>
   <link rel="canonical" href="https://siastevens.com/">
@@ -12,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sia Stevens — Author of What Happened to Us and A Million Green Flags">
   <meta property="og:description" content="Modern love, finally explained. An engineer&rsquo;s precision, a storyteller&rsquo;s heart.">
-  <meta property="og:image" content="https://siastevens.com/images/og-sia-stevens.jpg">
+  <meta property="og:image" content="https://siastevens.com/images/og-sia-stevens-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://siastevens.com/">
@@ -22,7 +27,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sia Stevens — Author of What Happened to Us and A Million Green Flags">
   <meta name="twitter:description" content="Modern love, finally explained. An engineer&rsquo;s precision, a storyteller&rsquo;s heart.">
-  <meta name="twitter:image" content="https://siastevens.com/images/og-sia-stevens.jpg">
+  <meta name="twitter:image" content="https://siastevens.com/images/og-sia-stevens-share.jpg">
   <meta name="twitter:site" content="@sia_author">
 
   <!-- Schema.org -->
@@ -85,10 +90,6 @@
   }
   </script>
 
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Josefin+Sans:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Limelight&family=Bungee&family=Caveat+Brush&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -547,6 +548,11 @@
       .nav-links.open a.nl-shop { align-self: center; }
       .hero { margin-top: 62px; }
     }
+    /* phones: taller hero that zooms in on the two books (the image is wide, so it crops the left blossoms) */
+    @media (max-width: 600px) {
+      .hero-bg { height: 78vw; background-size: auto 100%; background-position: 84% bottom; overflow: hidden; }
+      .hero-hot { width: 182vw; height: 100%; aspect-ratio: auto; left: -68.9vw; right: auto; }
+    }
 </style>
 <script src="/arcade/old-safari.js"></script>
 </head>
@@ -825,7 +831,7 @@
       <p class="label">Every Tuesday</p>
       <h2 class="h2">The Relationship-Care Routine</h2>
       <p class="rt-text">Everyone has a skin-care routine. This is the other one. The weekly version of the ideas in both books, one small practice at a time. It arrives every Tuesday. The day deserved a better ending.</p>
-      <form class="nl" action="https://formsubmit.co/sia.stevens99@gmail.com" method="POST">
+      <form class="nl" action="https://formsubmit.co/amilliongreenflags@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="New signup: The Relationship-Care Routine">
         <input type="hidden" name="_next" value="https://siastevens.com/thanks/">
         <input type="hidden" name="_template" value="table">

@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/arcade/favicon-arcade.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/arcade/favicon-arcade-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/arcade/favicon-arcade-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/arcade/favicon-arcade-192.png">
 <title>The Love Arcade | Sia Stevens</title>
 <meta name="description" content="Quick, fun relationship games from Sia Stevens, author of A Million Green Flags. Myth or fact, the love lab, text back, fight night and more.">
 <meta name="theme-color" content="#0B0820">
@@ -11,7 +15,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Love Arcade">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="joystick-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="arcade.css">
@@ -126,6 +129,7 @@ html.talk .cab{min-height:220px}
     <h3 id="ptitle">Arcade settings</h3>
     <div class="row"><div>Talk mode<small>Bigger type for a screen or projector. Booths stay put.</small></div><button class="sw" id="talk" role="switch" aria-checked="false" aria-label="Talk mode"></button></div>
     <div class="row"><div>Event mode<small>For your booth iPad. The waiting screen comes on after 40 quiet seconds, and booths reset after 75. Leave off everywhere else.</small></div><button class="sw" id="event" role="switch" aria-checked="false" aria-label="Event mode"></button></div>
+    <div class="row"><div>Early results<small>Lets players see their result before the last question. Off means every game plays to the end.</small></div><button class="sw" id="early" role="switch" aria-checked="false" aria-label="Early results"></button></div>
     <div class="row"><div>Offline<small id="offline">Checking&hellip;</small></div></div>
     <div class="sec"><div class="row"><div>Booths<small>Tap to show or hide. This iPad remembers.</small></div><button class="mini" id="show-all">Show all</button></div>
       <div class="bks" id="pick"></div></div>
@@ -321,8 +325,9 @@ document.getElementById("copy").onclick = async e => {
   try { await navigator.clipboard.writeText(t); e.target.textContent = "Copied"; } catch (err) { e.target.textContent = "Press and hold the link to copy"; }
   setTimeout(() => e.target.textContent = "Copy link", 2200);
 };
-const evSw = document.getElementById("event");
-document.getElementById("gear").onclick = () => { talkSw.setAttribute("aria-checked", String(Arcade.talk())); evSw.setAttribute("aria-checked", String(Arcade.eventMode())); drawChooser(); panel.hidden = false; };
+const evSw = document.getElementById("event"), earlySw = document.getElementById("early");
+earlySw.onclick = () => { const on = !Arcade.early(); Arcade.store("loveArcade.early", on ? "1" : "0"); earlySw.setAttribute("aria-checked", String(on)); };
+document.getElementById("gear").onclick = () => { talkSw.setAttribute("aria-checked", String(Arcade.talk())); evSw.setAttribute("aria-checked", String(Arcade.eventMode())); earlySw.setAttribute("aria-checked", String(Arcade.early())); drawChooser(); panel.hidden = false; };
 evSw.onclick = () => { const on = !Arcade.eventMode(); Arcade.store("loveArcade.event", on ? "1" : "0"); evSw.setAttribute("aria-checked", String(on)); nudge(); };
 document.getElementById("pclose").onclick = closePanel;
 document.getElementById("attract-now").onclick = startAttract;

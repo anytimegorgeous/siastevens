@@ -126,6 +126,8 @@ const talk = () => store("loveArcade.talk") === "1";
 /* Event mode: on the booth iPad only. Booths reset after 75 quiet seconds and the front page shows the
    waiting screen. Off for everyone else, so a visitor playing at home is never sent back mid-game. */
 const eventMode = () => store("loveArcade.event") === "1";
+/* Early results: the "Show my result" button that appears before the last question. Off unless switched on in Settings. */
+const early = () => store("loveArcade.early") === "1";
 
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -171,7 +173,7 @@ function track(o){
   if (!trackObs){ trackObs = new MutationObserver(syncTrack); }
   trackObs.disconnect(); trackObs.observe(scr, {attributes: true, attributeFilter: ["hidden"]});
   let more = el("ac-more");
-  if (T.onResult){
+  if (T.onResult && early()){
     if (!more){ more = document.createElement("div"); more.id = "ac-more"; more.className = "ac-more"; }
     more.innerHTML = '<button type="button" class="ac-btn ac-again">Show my result &rarr;</button>';
     more.firstChild.onclick = () => T.onResult();
@@ -210,7 +212,9 @@ function step(done, current, open){
 /* the line under a result that came early */
 function partial(done){
   if (!T || done >= T.total) return "";
-  return `<p class="ac-partial">Based on ${done} of ${T.total} answers. <button type="button" data-ac="keep">Keep going &rarr;</button></p>`;
+  /* "Keep going" only when there are questions still ahead. After skips, the game is over: say so, no button. */
+  const more = T.onKeep && (!T.left || T.left());
+  return `<p class="ac-partial">Based on ${done} of ${T.total} answers${more ? "" : ` (${T.total - done} skipped)`}.${more ? ' <button type="button" data-ac="keep">Keep going &rarr;</button>' : ""}</p>`;
 }
 
 let idleT = 0, opts = {};
@@ -244,5 +248,5 @@ function init(o){
   }
 }
 
-window.Arcade = {init, footer, track, step, partial, shuffle, esc, qr, home, talk, eventMode, store, qrMatrix, qrSvg};
+window.Arcade = {init, footer, track, step, partial, shuffle, esc, qr, home, talk, eventMode, early, store, qrMatrix, qrSvg};
 })();
